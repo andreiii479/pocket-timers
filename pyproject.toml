@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocket-timers"
+description = "Run systemd timer files on machines without systemd"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+pocket-timers = "pocket_timers.__main__:main"
+
+[tool.setuptools]
+packages = ["pocket_timers"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pocket_timers.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

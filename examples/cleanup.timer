@@ -1,0 +1,10 @@
+[Unit]
+Description=Every night, or as soon as possible after a missed night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

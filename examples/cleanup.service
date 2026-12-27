@@ -1,0 +1,10 @@
+[Unit]
+Description=Two steps, where the first one may fail
+
+[Service]
+Type=oneshot
+WorkingDirectory=/tmp
+ExecStart=-/bin/rm pocket-timers-example.txt
+ExecStart=/bin/echo "cleaned up"
+TimeoutStartSec=1min
+X-Alone=yes

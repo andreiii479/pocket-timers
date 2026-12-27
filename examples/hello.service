@@ -1,0 +1,9 @@
+[Unit]
+Description=Say hello
+
+[Service]
+Type=oneshot
+Environment=WHO=world
+WorkingDirectory=/tmp
+ExecStart=/bin/sh -c 'echo "hello $WHO"'
+TimeoutStartSec=30
